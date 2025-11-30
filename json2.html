@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Part 2</title>
+  <script
+    src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-3fpdpA9P7N6KbjrKMgVxXBJgp7wa9u0J7p3mqT4S4Ok="
+    crossorigin="anonymous"></script>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background-color: #1e1e2f;
+      color: #fff;
+      padding: 2rem;
+      line-height: 1.5;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    h1 { color: #facc15; }
+    a { color: #93c5fd; }
+    .song-card {
+      background-color: #2a2a42;
+      border: 1px solid #4b5563;
+      border-radius: .5rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e0e7ff;
+    }
+    .label {
+      font-weight: 500;
+      color: #a5b4fc;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Part 2: Read songs.json with $.get()</h1>
+<p><a href="json.html">&larr; back to hub</a></p>
+
+<div id="songsContainer">Loading…</div>
+
+<script>
+  // We'll load the JSON file and then render it.
+  let songData = null; // store in a variable as required
+
+  $.get("songs.json", function(data) {
+    songData = data; // now we have the parsed JSON object
+
+    // Build HTML output
+    let html = "";
+
+    data.songs.forEach(function(song) {
+      const title = song.title;
+      const artist = song.artist;
+      const year = song.year;
+      const genres = song.genres.join(", ");
+
+      html += `
+        <div class="song-card">
+          <div class="title">${title}</div>
+          <div><span class="label">Artist:</span> ${artist}</div>
+          <div><span class="label">Genre:</span> ${genres}</div>
+          <div><span class="label">Released:</span> ${year}</div>
+        </div>
+      `;
+    });
+
+    $("#songsContainer").html(html);
+  });
+</script>
+
+</body>
+</html>

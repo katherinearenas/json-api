@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>API Demo: PokéAPI</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background-color: #111827;
+      color: #f9fafb;
+      max-width: 600px;
+      margin: 2rem auto;
+      line-height: 1.5;
+    }
+    h1 { color: #34d399; }
+    p, label { color: #e5e7eb; }
+    a { color: #93c5fd; }
+    .card {
+      background-color: #1f2937;
+      border: 1px solid #4b5563;
+      border-radius: .75rem;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+    }
+    .row {
+      margin-bottom: .75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      align-items: flex-end;
+    }
+    input {
+      background-color: #111827;
+      border: 1px solid #4b5563;
+      border-radius: .5rem;
+      color: #fff;
+      padding: .5rem .75rem;
+      min-width: 200px;
+    }
+    button {
+      background-color: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: .5rem;
+      padding: .6rem 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #3b82f6;
+    }
+    .label {
+      font-weight: 500;
+      color: #bfdbfe;
+    }
+    .error {
+      color: #f87171;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Pokémon Lookup (API Demo)</h1>
+<p><a href="json.html">&larr; back to hub</a></p>
+<p>
+  This page calls the public PokéAPI using <code>fetch()</code>.  
+  Enter a Pokémon name (for example: pikachu, bulbasaur, eevee).
+</p>
+
+<div class="row">
+  <div>
+    <label for="pokeName">Pokémon name:</label><br>
+    <input id="pokeName" type="text" placeholder="pikachu" />
+  </div>
+  <div>
+    <button id="searchBtn">Search</button>
+  </div>
+</div>
+
+<div id="resultArea" class="card">
+  <div id="resultContent">No data yet.</div>
+</div>
+
+<script>
+  async function fetchPokemon(name) {
+    const url = `https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name.toLowerCase())}`;
+
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) {
+        throw new Error("Pokémon not found");
+      }
+
+      const data = await resp.json();
+
+      // pull out nice fields
+      const pokeName = data.name;
+      const pokeId = data.id;
+      const height = data.height; // in decimeters
+      const weight = data.weight; // in hectograms
+
+      const types = data.types.map(tInfo => tInfo.type.name).join(", ");
+
+      // build output HTML
+      const html = `
+        <div><span class="label">Name:</span> ${pokeName} (#${pokeId})</div>
+        <div><span class="label">Types:</span> ${types}</div>
+        <div><span class="label">Height:</span> ${height} dm</div>
+        <div><span class="label">Weight:</span> ${weight} hg</div>
+      `;
+
+      document.getElementById("resultContent").innerHTML = html;
+
+    } catch (err) {
+      document.getElementById("resultContent").innerHTML =
+        `<div class="error">${err.message}</div>`;
+    }
+  }
+
+  document.getElementById("searchBtn").addEventListener("click", function() {
+    const name = document.getElementById("pokeName").value.trim();
+    if (name === "") {
+      document.getElementById("resultContent").innerHTML =
+        `<div class="error">Please enter a Pokémon name first.</div>`;
+      return;
+    }
+    fetchPokemon(name);
+  });
+</script>
+
+</body>
+</html>

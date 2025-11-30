@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Part 1</title>
+  <style>
+    body {
+      font-family: monospace;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 2rem;
+    }
+    h1 { font-family: system-ui, sans-serif; color: #facc15; }
+    pre {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: .5rem;
+      padding: 1rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    a { color: #93c5fd; font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+
+<script>
+// JSON object assigned to a variable:
+const musicData = {
+  songs: [
+    {
+      title: "Like a Rolling Stone",
+      artist: "Bob Dylan",
+      year: 1965,
+      genres: ["rock", "folk rock"]
+    },
+    {
+      title: "Jolene",
+      artist: "Dolly Parton",
+      year: 1973,
+      genres: ["country"]
+    },
+    {
+      title: "bad guy",
+      artist: "Billie Eilish",
+      year: 2019,
+      genres: ["pop", "electropop"]
+    },
+    {
+      title: "Smells Like Teen Spirit",
+      artist: "Nirvana",
+      year: 1991,
+      genres: ["rock", "grunge"]
+    },
+    {
+      title: "Crazy in Love",
+      artist: "Beyoncé (feat. Jay-Z)",
+      year: 2003,
+      genres: ["pop", "R&B"]
+    },
+    {
+      title: "Blinding Lights",
+      artist: "The Weeknd",
+      year: 2019,
+      genres: ["pop", "synthwave"]
+    },
+    {
+      title: "Umbrella",
+      artist: "Rihanna (feat. Jay-Z)",
+      year: 2007,
+      genres: ["pop", "R&B"]
+    },
+    {
+      title: "Take Me Home, Country Roads",
+      artist: "John Denver",
+      year: 1971,
+      genres: ["country", "folk"]
+    }
+  ]
+};
+
+// Convert the JS object to a JSON string:
+const jsonString = JSON.stringify(musicData, null, 2);
+
+// After the DOM loads, display it:
+window.addEventListener("DOMContentLoaded", function () {
+  document.getElementById("output").textContent = jsonString;
+});
+</script>
+
+<h1>Part 1: JSON object as a string</h1>
+<p><a href="json.html">&larr; back to hub</a></p>
+
+<pre id="output"></pre>
+
+</body>
+</html>

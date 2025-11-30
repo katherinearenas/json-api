@@ -1,0 +1,52 @@
+{
+  "songs": [
+    {
+      "title": "Like a Rolling Stone",
+      "artist": "Bob Dylan",
+      "year": 1965,
+      "genres": ["rock", "folk rock"]
+    },
+    {
+      "title": "Jolene",
+      "artist": "Dolly Parton",
+      "year": 1973,
+      "genres": ["country"]
+    },
+    {
+      "title": "bad guy",
+      "artist": "Billie Eilish",
+      "year": 2019,
+      "genres": ["pop", "electropop"]
+    },
+    {
+      "title": "Smells Like Teen Spirit",
+      "artist": "Nirvana",
+      "year": 1991,
+      "genres": ["rock", "grunge"]
+    },
+    {
+      "title": "Crazy in Love",
+      "artist": "Beyoncé (feat. Jay-Z)",
+      "year": 2003,
+      "genres": ["pop", "R&B"]
+    },
+    {
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "year": 2019,
+      "genres": ["pop", "synthwave"]
+    },
+    {
+      "title": "Umbrella",
+      "artist": "Rihanna (feat. Jay-Z)",
+      "year": 2007,
+      "genres": ["pop", "R&B"]
+    },
+    {
+      "title": "Take Me Home, Country Roads",
+      "artist": "John Denver",
+      "year": 1971,
+      "genres": ["country", "folk"]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Part 3 - Filter by Genre</title>
+  <script
+    src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-3fpdpA9P7N6KbjrKMgVxXBJgp7wa9u0J7p3mqT4S4Ok="
+    crossorigin="anonymous"></script>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+    h1 { color: #facc15; }
+    a { color: #93c5fd; }
+    form {
+      background-color: #1e293b;
+      border: 1px solid #475569;
+      border-radius: .5rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: flex-end;
+    }
+    label {
+      display: block;
+      font-size: .9rem;
+      color: #cbd5e1;
+      margin-bottom: .25rem;
+    }
+    select {
+      background-color: #0f172a;
+      color: #fff;
+      border: 1px solid #475569;
+      border-radius: .4rem;
+      padding: .5rem .75rem;
+      min-width: 180px;
+    }
+    button {
+      background-color: #4f46e5;
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: .5rem;
+      padding: .6rem 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #6366f1;
+    }
+
+    #results {
+      background-color: #1e293b;
+      border: 1px solid #475569;
+      border-radius: .5rem;
+      padding: 1rem 1.25rem;
+    }
+
+    .result-title {
+      margin-bottom: .5rem;
+      color: #e0e7ff;
+      font-weight: 500;
+    }
+
+    .songTitle {
+      padding: .4rem .6rem;
+      border-bottom: 1px solid #475569;
+    }
+    .songTitle:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Part 3: Filter Songs by Genre</h1>
+<p><a href="json.html">&larr; back to hub</a></p>
+
+<form id="filterForm">
+  <div>
+    <label for="genreSelect">Choose a genre:</label>
+    <select id="genreSelect">
+      <!-- options will be inserted with jQuery from JSON data -->
+    </select>
+  </div>
+
+  <div>
+    <button id="filterBtn" type="button">Filter</button>
+  </div>
+</form>
+
+<div id="results">
+  <div class="result-title">Matching Songs:</div>
+  <div id="matchList">(none yet)</div>
+</div>
+
+<script>
+  let allSongs = []; // we will store songs here after $.get
+
+  // 1. Load songs.json
+  $.get("songs.json", function(data) {
+    allSongs = data.songs;
+
+    // 2. Build unique genre list
+    const genreSet = new Set();
+    allSongs.forEach(song => {
+      song.genres.forEach(g => {
+        genreSet.add(g);
+      });
+    });
+
+    // 3. Populate <select>
+    const $select = $("#genreSelect");
+    genreSet.forEach(g => {
+      // create <option> for each unique genre
+      $select.append(`<option value="${g}">${g}</option>`);
+    });
+  });
+
+  // 4. Filter button handler
+  $("#filterBtn").on("click", function() {
+    const chosenGenre = $("#genreSelect").val();
+
+    // filter songs that include chosenGenre
+    const filteredTitles = allSongs
+      .filter(song => song.genres.includes(chosenGenre))
+      .map(song => song.title);
+
+    // build output
+    if (filteredTitles.length === 0) {
+      $("#matchList").html("<div class='songTitle'>(no matches)</div>");
+    } else {
+      let out = "";
+      filteredTitles.forEach(t => {
+        out += `<div class="songTitle">${t}</div>`;
+      });
+      $("#matchList").html(out);
+    }
+  });
+</script>
+
+</body>
+</html>
